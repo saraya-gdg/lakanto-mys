@@ -1,0 +1,350 @@
+PS C:\wamp64\www\lakanto-mys> $env:STRAPI_TRANSFER_URL="https://inviting-cheese-b3044923fb.strapiapp.com/admin"
+PS C:\wamp64\www\lakanto-mys> $env:STRAPI_TRANSFER_TOKEN="dfee8308b3cba3e06fbda2de4087934c7c2d5d8666930b08c3bfbd608f692c1d98491bc6ac648b241558df426fd86feb57029537cf8323aafddbdce294b91fb00ddc9b5619ba6eddfd21526a2b87e9c05092807b4c8890b17760ee8f9c421e3625bea4750911ef559ebc4b485865f051348cba0e8c9a8c661d03e5c942d49bb3"
+PS C:\wamp64\www\lakanto-mys> npx strapi transfer
+ℹ️  Data transfer documentation: https://docs.strapi.io/dev-docs/data-management/transfer
+ℹ️  Found transfer configuration in your environment:
+   → Environment STRAPI_TRANSFER_URL (https://inviting-cheese-b3044923fb.strapiapp.com/admin) will be used as the transfer URL
+   → Environment STRAPI_TRANSFER_TOKEN value will be used as the transfer token
+
+? Choose transfer direction: Pull data from remote Strapi to local
+? The transfer will delete all the local Strapi assets and its database. Are you sure you want to proceed? Yes
+Seed data has already been imported. We cannot reimport unless you clear your database first.
+Starting transfer...
+✔ entities: 47 transferred (size: 53.5 KB) (elapsed: 90 ms) (594.8 KB/s)
+✔ assets: 67 transferred (size: 7.8 MB) (elapsed: 6842 ms) (1.1 MB/s)
+✔ links: 91 transferred (size: 17.9 KB) (elapsed: 36 ms) (498.5 KB/s)
+✔ configuration: 37 transferred (size: 116 KB) (elapsed: 183 ms) (633.9 KB/s)
+┌─────────────────────────────────────────┬───────┬───────────────┐
+│ Type                                    │ Count │ Size          │
+├─────────────────────────────────────────┼───────┼───────────────┤
+│ entities                                │    47 │      53.5 KB  │
+├─────────────────────────────────────────┼───────┼───────────────┤
+│ -- api::about.about                     │     1 │ (     689 B ) │
+├─────────────────────────────────────────┼───────┼───────────────┤
+│ -- api::article.article                 │     6 │ (    20.2 KB) │
+├─────────────────────────────────────────┼───────┼───────────────┤
+│ -- api::author.author                   │     2 │ (     536 B ) │
+├─────────────────────────────────────────┼───────┼───────────────┤
+│ -- api::category.category               │     3 │ (     819 B ) │
+│ -- api::global.global                   │     1 │ (     372 B ) │
+├─────────────────────────────────────────┼───────┼───────────────┤
+│ -- plugin::i18n.locale                  │     1 │ (     253 B ) │
+├─────────────────────────────────────────┼───────┼───────────────┤
+│ -- plugin::upload.file                  │    14 │ (    25.4 KB) │
+├─────────────────────────────────────────┼───────┼───────────────┤
+│ -- plugin::users-permissions.permission │    17 │ (     4.7 KB) │
+├─────────────────────────────────────────┼───────┼───────────────┤
+│ -- plugin::users-permissions.role       │     2 │ (     656 B ) │
+├─────────────────────────────────────────┼───────┼───────────────┤
+│ assets                                  │    67 │       7.8 MB  │
+├─────────────────────────────────────────┼───────┼───────────────┤
+│ -- .jpeg                                │    44 │ (     6.8 MB) │
+├─────────────────────────────────────────┼───────┼───────────────┤
+│ -- .png                                 │     8 │ (   689.8 KB) │
+├─────────────────────────────────────────┼───────┼───────────────┤
+│ -- .webp                                │    15 │ (   405.5 KB) │
+├─────────────────────────────────────────┼───────┼───────────────┤
+│ links                                   │    91 │      17.9 KB  │
+├─────────────────────────────────────────┼───────┼───────────────┤
+│ configuration                           │    37 │       116 KB  │
+├─────────────────────────────────────────┼───────┼───────────────┤
+│ Total                                   │   242 │         8 MB  │
+└─────────────────────────────────────────┴───────┴───────────────┘
+Transfer process has been completed successfully!
+PS C:\wamp64\www\lakanto-mys> npm run develop
+
+> my-app-name@0.1.0 develop
+> strapi develop
+
+⠧ Loading StrapiSetting up the template...
+{
+  model: 'category',
+  entry: { name: 'news', slug: 'news' },
+  error: YupValidationError: This attribute must be unique
+      at handleYupError (C:\wamp64\www\lakanto-mys\node_modules\@strapi\utils\dist\validators.js:27:11)
+      at C:\wamp64\www\lakanto-mys\node_modules\@strapi\utils\dist\validators.js:40:17
+      at async Object.createEntry [as create] (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\entries.js:63:27)
+      at async create (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\repository.js:105:21)
+      at async C:\wamp64\www\lakanto-mys\node_modules\@strapi\database\dist\index.js:85:29
+      at async Array.databaseErrorsMiddleware (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\middlewares\errors.js:16:16)
+      at async createEntry (C:\wamp64\www\lakanto-mys\src\bootstrap.js:104:5)
+      at async importCategories (C:\wamp64\www\lakanto-mys\src\bootstrap.js:221:5)
+      at async importSeedData (C:\wamp64\www\lakanto-mys\src\bootstrap.js:250:3)
+      at async seedExampleApp (C:\wamp64\www\lakanto-mys\src\bootstrap.js:14:7) {
+    details: { errors: [Array] }
+  }
+}
+{
+  model: 'article',
+  entry: {
+    title: "The internet's Own boy",
+    slug: 'the-internet-s-own-boy',
+    category: { id: 5 },
+    author: { id: 1 },
+    description: 'Follow the story of Aaron Swartz, the boy who could change the world',
+    cover: {
+      id: 17,
+      documentId: 'u4zii1u3ky05chnqj2stj8ds',
+      name: 'the-internet-s-own-boy',
+      alternativeText: 'An image uploaded to Strapi called the-internet-s-own-boy',
+      caption: 'the-internet-s-own-boy',
+      width: 1200,
+      height: 707,
+      formats: [Object],
+      hash: 'the_internet_s_own_boy_b15cf02ce9',
+      ext: '.jpeg',
+      mime: 'image/jpeg',
+      size: 91.55,
+      url: '/uploads/the_internet_s_own_boy_b15cf02ce9.jpeg',
+      previewUrl: null,
+      provider: 'local',
+      provider_metadata: null,
+      folderPath: '/',
+      createdAt: '2025-08-22T02:07:19.432Z',
+      updatedAt: '2025-08-22T02:07:19.432Z',
+      publishedAt: '2025-08-22T02:07:19.433Z',
+      locale: null
+    },
+    blocks: [ [Object], [Object], [Object], [Object], [Object] ],
+    publishedAt: 1758258213697
+  },
+  error: YupValidationError: 1 relation(s) of type api::author.author associated with this entity do not exist
+      at handleYupError (C:\wamp64\www\lakanto-mys\node_modules\@strapi\utils\dist\validators.js:27:11)
+      at C:\wamp64\www\lakanto-mys\node_modules\@strapi\utils\dist\validators.js:40:17
+      at async Object.createEntry [as create] (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\entries.js:63:27)
+      at async create (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\repository.js:105:21)
+      at async C:\wamp64\www\lakanto-mys\node_modules\@strapi\database\dist\index.js:85:29
+      at async Array.databaseErrorsMiddleware (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\middlewares\errors.js:16:16)
+      at async createEntry (C:\wamp64\www\lakanto-mys\src\bootstrap.js:104:5)
+      at async importArticles (C:\wamp64\www\lakanto-mys\src\bootstrap.js:174:5)
+      at async importSeedData (C:\wamp64\www\lakanto-mys\src\bootstrap.js:252:3)
+      at async seedExampleApp (C:\wamp64\www\lakanto-mys\src\bootstrap.js:14:7) {
+    details: { errors: [Array] }
+  }
+}
+{
+  model: 'article',
+  entry: {
+    title: 'This shrimp is awesome',
+    slug: 'this-shrimp-is-awesome',
+    category: { id: 4 },
+    author: { id: 1 },
+    description: 'Mantis shrimps, or stomatopods, are marine crustaceans of the order Stomatopoda.',
+    cover: {
+      id: 21,
+      documentId: 'fbzjuc6ipvpz6yghl0s7ddwd',
+      name: 'this-shrimp-is-awesome',
+      alternativeText: 'An image uploaded to Strapi called this-shrimp-is-awesome',
+      caption: 'this-shrimp-is-awesome',
+      width: 1200,
+      height: 630,
+      formats: [Object],
+      hash: 'this_shrimp_is_awesome_54c58a4dad',
+      ext: '.jpeg',
+      mime: 'image/jpeg',
+      size: 95.48,
+      url: '/uploads/this_shrimp_is_awesome_54c58a4dad.jpeg',
+      previewUrl: null,
+      provider: 'local',
+      provider_metadata: null,
+      folderPath: '/',
+      createdAt: '2025-08-22T02:07:37.033Z',
+      updatedAt: '2025-08-22T02:07:37.033Z',
+      publishedAt: '2025-08-22T02:07:37.034Z',
+      locale: null
+    },
+    blocks: [ [Object], [Object], [Object], [Object], [Object] ],
+    publishedAt: 1758258213715
+  },
+  error: YupValidationError: 1 relation(s) of type api::author.author associated with this entity do not exist
+      at handleYupError (C:\wamp64\www\lakanto-mys\node_modules\@strapi\utils\dist\validators.js:27:11)
+      at C:\wamp64\www\lakanto-mys\node_modules\@strapi\utils\dist\validators.js:40:17
+      at async Object.createEntry [as create] (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\entries.js:63:27)
+      at async create (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\repository.js:105:21)
+      at async C:\wamp64\www\lakanto-mys\node_modules\@strapi\database\dist\index.js:85:29
+      at async Array.databaseErrorsMiddleware (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\middlewares\errors.js:16:16)
+      at async createEntry (C:\wamp64\www\lakanto-mys\src\bootstrap.js:104:5)
+      at async importArticles (C:\wamp64\www\lakanto-mys\src\bootstrap.js:174:5)
+      at async importSeedData (C:\wamp64\www\lakanto-mys\src\bootstrap.js:252:3)
+      at async seedExampleApp (C:\wamp64\www\lakanto-mys\src\bootstrap.js:14:7) {
+    details: { errors: [Array] }
+  }
+}
+{
+  model: 'article',
+  entry: {
+    title: 'A bug is becoming a meme on the internet',
+    slug: 'a-bug-is-becoming-a-meme-on-the-internet',
+    category: { id: 2 },
+    author: { id: 2 },
+    description: 'How a bug on MySQL is becoming a meme on the internet',
+    cover: {
+      id: 22,
+      documentId: 'w20fzqmccuf3bke6qfh4bn2n',
+      name: 'a-bug-is-becoming-a-meme-on-the-internet',
+      alternativeText: 'An image uploaded to Strapi called a-bug-is-becoming-a-meme-on-the-internet',
+      caption: 'a-bug-is-becoming-a-meme-on-the-internet',
+      width: 3628,
+      height: 2419,
+      formats: [Object],
+      hash: 'a_bug_is_becoming_a_meme_on_the_internet_a7311d01bb',
+      ext: '.jpeg',
+      mime: 'image/jpeg',
+      size: 234.02,
+      url: '/uploads/a_bug_is_becoming_a_meme_on_the_internet_a7311d01bb.jpeg',
+      previewUrl: null,
+      provider: 'local',
+      provider_metadata: null,
+      folderPath: '/',
+      createdAt: '2025-08-22T02:07:40.594Z',
+      updatedAt: '2025-08-22T02:07:40.594Z',
+      publishedAt: '2025-08-22T02:07:40.594Z',
+      locale: null
+    },
+    blocks: [ [Object], [Object], [Object], [Object], [Object] ],
+    publishedAt: 1758258213727
+  },
+  error: YupValidationError: 1 relation(s) of type api::author.author associated with this entity do not exist
+      at handleYupError (C:\wamp64\www\lakanto-mys\node_modules\@strapi\utils\dist\validators.js:27:11)
+      at C:\wamp64\www\lakanto-mys\node_modules\@strapi\utils\dist\validators.js:40:17
+      at async Object.createEntry [as create] (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\entries.js:63:27)
+      at async create (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\repository.js:105:21)
+      at async C:\wamp64\www\lakanto-mys\node_modules\@strapi\database\dist\index.js:85:29
+      at async Array.databaseErrorsMiddleware (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\middlewares\errors.js:16:16)
+      at async createEntry (C:\wamp64\www\lakanto-mys\src\bootstrap.js:104:5)
+      at async importArticles (C:\wamp64\www\lakanto-mys\src\bootstrap.js:174:5)
+      at async importSeedData (C:\wamp64\www\lakanto-mys\src\bootstrap.js:252:3)
+      at async seedExampleApp (C:\wamp64\www\lakanto-mys\src\bootstrap.js:14:7) {
+    details: { errors: [Array] }
+  }
+}
+{
+  model: 'article',
+  entry: {
+    title: 'Beautiful picture',
+    slug: 'beautiful-picture',
+    category: { id: 4 },
+    author: { id: 2 },
+    description: 'Description of a beautiful picture',
+    cover: {
+      id: 23,
+      documentId: 'n8ax5ka38ikpnuskzf7z2vy2',
+      name: 'beautiful-picture',
+      alternativeText: 'An image uploaded to Strapi called beautiful-picture',
+      caption: 'beautiful-picture',
+      width: 3824,
+      height: 2548,
+      formats: [Object],
+      hash: 'beautiful_picture_c9a751fb27',
+      ext: '.jpeg',
+      mime: 'image/jpeg',
+      size: 710.28,
+      url: '/uploads/beautiful_picture_c9a751fb27.jpeg',
+      previewUrl: null,
+      provider: 'local',
+      provider_metadata: null,
+      folderPath: '/',
+      createdAt: '2025-08-22T02:07:44.869Z',
+      updatedAt: '2025-08-22T02:07:44.869Z',
+      publishedAt: '2025-08-22T02:07:44.869Z',
+      locale: null
+    },
+    blocks: [ [Object], [Object], [Object], [Object], [Object] ],
+    publishedAt: 1758258213741
+  },
+  error: YupValidationError: 1 relation(s) of type api::author.author associated with this entity do not exist
+      at handleYupError (C:\wamp64\www\lakanto-mys\node_modules\@strapi\utils\dist\validators.js:27:11)
+      at C:\wamp64\www\lakanto-mys\node_modules\@strapi\utils\dist\validators.js:40:17
+      at async Object.createEntry [as create] (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\entries.js:63:27)
+      at async create (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\repository.js:105:21)
+      at async C:\wamp64\www\lakanto-mys\node_modules\@strapi\database\dist\index.js:85:29
+      at async Array.databaseErrorsMiddleware (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\middlewares\errors.js:16:16)
+      at async createEntry (C:\wamp64\www\lakanto-mys\src\bootstrap.js:104:5)
+      at async importArticles (C:\wamp64\www\lakanto-mys\src\bootstrap.js:174:5)
+      at async importSeedData (C:\wamp64\www\lakanto-mys\src\bootstrap.js:252:3)
+      at async seedExampleApp (C:\wamp64\www\lakanto-mys\src\bootstrap.js:14:7) {
+    details: { errors: [Array] }
+  }
+}
+{
+  model: 'article',
+  entry: {
+    title: "What's inside a Black Hole",
+    slug: 'what-s-inside-a-black-hole',
+    category: { id: 1 },
+    author: { id: 2 },
+    description: 'Maybe the answer is in this article, or not...',
+    cover: {
+      id: 24,
+      documentId: 'ytu5quf8y3nxlqyobrrcefoa',
+      name: 'what-s-inside-a-black-hole',
+      alternativeText: 'An image uploaded to Strapi called what-s-inside-a-black-hole',
+      caption: 'what-s-inside-a-black-hole',
+      width: 800,
+      height: 466,
+      formats: [Object],
+      hash: 'what_s_inside_a_black_hole_d86712bb52',
+      ext: '.jpeg',
+      mime: 'image/jpeg',
+      size: 7.5,
+      url: '/uploads/what_s_inside_a_black_hole_d86712bb52.jpeg',
+      previewUrl: null,
+      provider: 'local',
+      provider_metadata: null,
+      folderPath: '/',
+      createdAt: '2025-08-22T02:07:47.150Z',
+      updatedAt: '2025-08-22T02:07:47.150Z',
+      publishedAt: '2025-08-22T02:07:47.151Z',
+      locale: null
+    },
+    blocks: [ [Object], [Object], [Object], [Object], [Object] ],
+    publishedAt: 1758258213755
+  },
+  error: YupValidationError: 1 relation(s) of type api::author.author associated with this entity do not exist
+      at handleYupError (C:\wamp64\www\lakanto-mys\node_modules\@strapi\utils\dist\validators.js:27:11)
+      at C:\wamp64\www\lakanto-mys\node_modules\@strapi\utils\dist\validators.js:40:17
+      at async Object.createEntry [as create] (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\entries.js:63:27)
+      at async create (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\repository.js:105:21)
+      at async C:\wamp64\www\lakanto-mys\node_modules\@strapi\database\dist\index.js:85:29
+      at async Array.databaseErrorsMiddleware (C:\wamp64\www\lakanto-mys\node_modules\@strapi\core\dist\services\document-service\middlewares\errors.js:16:16)
+      at async createEntry (C:\wamp64\www\lakanto-mys\src\bootstrap.js:104:5)
+      at async importArticles (C:\wamp64\www\lakanto-mys\src\bootstrap.js:174:5)
+      at async importSeedData (C:\wamp64\www\lakanto-mys\src\bootstrap.js:252:3)
+      at async seedExampleApp (C:\wamp64\www\lakanto-mys\src\bootstrap.js:14:7) {
+    details: { errors: [Array] }
+  }
+}
+Ready to go
+⠋ Building build context
+⠇ Loading Strapi[INFO] Including the following ENV variables as part of the JS bundle:
+    - ADMIN_PATH
+    - STRAPI_ADMIN_BACKEND_URL
+    - STRAPI_TELEMETRY_DISABLED
+✔ Building build context (37ms)
+⠸ Creating adminBrowserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✔ Creating admin (500ms)
+✔ Loading Strapi (2647ms)
+✔ Generating types (460ms)
+
+ Project information
+
+┌────────────────────┬──────────────────────────────────────────────────┐
+│ Time               │ Fri Sep 19 2025 13:03:34 GMT+0800 (Malaysia Tim… │
+│ Launched in        │ 3119 ms                                          │
+│ Environment        │ development                                      │
+│ Process PID        │ 14600                                            │
+│ Version            │ 5.15.0 (node v22.17.0)                           │
+│ Edition            │ Community                                        │
+│ Database           │ sqlite                                           │
+│ Database name      │ .tmp\data.db                                     │
+└────────────────────┴──────────────────────────────────────────────────┘
+
+ Actions available
+
+Welcome back!
+To access the server ⚡️, go to:
+http://localhost:1337
+
+[2025-09-19 13:03:34.861] info: Strapi started successfully
